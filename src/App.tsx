@@ -5,14 +5,13 @@ import {
   Navigate,
 } from 'react-router-dom'
 
-import Landing from './pages/Landing'
-import Dashboard from './pages/Dashboard'
-import Datasets from './pages/Datasets'
+import Landing from '@/pages/Landing'
+import Dashboard from '@/pages/Dashboard'
+import Datasets from '@/pages/Datasets'
 
 export default function App() {
   return (
     <BrowserRouter>
-
       <Routes>
 
         <Route
@@ -36,7 +35,6 @@ export default function App() {
         />
 
       </Routes>
-
     </BrowserRouter>
   )
 }
