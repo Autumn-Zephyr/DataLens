@@ -1,4 +1,12 @@
+
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* DataLens brand identity */
 
 @theme {
   --color-brand-navy: #142339;
@@ -8,33 +16,194 @@
   --color-brand-amber: #F59E0B;
 }
 
+/* Light theme */
+
 :root {
-  font-family: Inter, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
 
-  color: #142339;
-  background-color: #F8FAFC;
+  --background: #F8FAFC;
+  --foreground: #142339;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --card: #FFFFFF;
+  --card-foreground: #142339;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #142339;
+
+  --primary: #0F766E;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #E2E8F0;
+  --secondary-foreground: #142339;
+
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+
+  --accent: #CCFBF1;
+  --accent-foreground: #115E59;
+
+  --destructive: #DC2626;
+
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #0D9488;
+
+  --chart-1: #0D9488;
+  --chart-2: #6366F1;
+  --chart-3: #D97706;
+  --chart-4: #2563EB;
+  --chart-5: #DB2777;
+
+  --radius: 0.625rem;
+
+  --sidebar: #142339;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: #0F766E;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #263B54;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #334155;
+  --sidebar-ring: #2DD4BF;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+/* Dark theme */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0F172A;
+  --foreground: #F1F5F9;
+
+  --card: #1E293B;
+  --card-foreground: #F1F5F9;
+
+  --popover: #1E293B;
+  --popover-foreground: #F1F5F9;
+
+  --primary: #2DD4BF;
+  --primary-foreground: #0F172A;
+
+  --secondary: #334155;
+  --secondary-foreground: #F1F5F9;
+
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+
+  --accent: #134E4A;
+  --accent-foreground: #CCFBF1;
+
+  --destructive: #F87171;
+
+  --border: #334155;
+  --input: #475569;
+  --ring: #2DD4BF;
+
+  --chart-1: #2DD4BF;
+  --chart-2: #818CF8;
+  --chart-3: #FBBF24;
+  --chart-4: #60A5FA;
+  --chart-5: #F472B6;
+
+  --sidebar: #0B1220;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: #2DD4BF;
+  --sidebar-primary-foreground: #0F172A;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #F1F5F9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #2DD4BF;
 }
 
-#root {
-  min-height: 100vh;
+/* Tailwind semantic token mappings */
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-button {
-  cursor: pointer;
-}
+/* Global application styles */
 
-button:disabled {
-  cursor: not-allowed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
